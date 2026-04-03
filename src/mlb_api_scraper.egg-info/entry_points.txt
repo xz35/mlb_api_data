@@ -1,0 +1,2 @@
+[console_scripts]
+mlb-scraper = mlb_api_scraper.cli:main

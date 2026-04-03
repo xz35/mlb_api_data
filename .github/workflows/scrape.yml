@@ -1,0 +1,32 @@
+name: scrape
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install package
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install .
+      - name: Run scrape cycle
+        env:
+          R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
+          R2_ENDPOINT_URL: ${{ secrets.R2_ENDPOINT_URL }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          MLB_SEASON_START_DATE: ${{ vars.MLB_SEASON_START_DATE }}
+          MLB_SEASON_END_DATE: ${{ vars.MLB_SEASON_END_DATE }}
+          MLB_ALLOWED_ABSTRACT_STATES: ${{ vars.MLB_ALLOWED_ABSTRACT_STATES }}
+        run: python -m mlb_api_scraper.cli scrape-cycle
+
