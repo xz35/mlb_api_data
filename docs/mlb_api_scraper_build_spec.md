@@ -1,5 +1,15 @@
 # MLB API Scraper Build Spec
 
+## Implementation Status
+
+This specification has been implemented. The public repository contains the scraper package, GitHub Actions workflows, tests, and repo-safe documentation. Initial production-adjacent verification has already confirmed:
+
+- schedule object uploads to Cloudflare R2
+- daily maintenance workflow execution
+- fallback storage-usage estimation when Cloudflare analytics credentials are not configured
+
+Pending runtime observation is limited to naturally occurring live-game traffic, which will populate staged live objects during active games and canonical compacted per-game/day files after daily compaction.
+
 ## 1. Goal and Non-Goals
 
 ### Goal
@@ -118,6 +128,7 @@ Alternatives rejected for phase 1:
 - Compacts staged live-feed objects into canonical per-game/day files.
 - Deletes staged objects after successful compaction.
 - Checks R2 storage usage and prunes oldest raw scraper objects if the high watermark is exceeded.
+- Current workflow implementation uses `actions/checkout@v5` and `actions/setup-python@v6`.
 
 ## 9. Retention and Pruning
 
@@ -199,4 +210,3 @@ The implementation must include:
 - unit tests for pruning selection when usage exceeds `9 GB`
 - one integration-style test for a scrape cycle using mocked MLB responses and a mocked storage client
 - dry-run support for scrape, compaction, and prune operations
-

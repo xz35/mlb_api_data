@@ -4,6 +4,16 @@ This project captures raw MLB Stats API schedule and live game-feed payloads, st
 
 The repo is intentionally raw-data only. It does not normalize game snapshots, build parquet datasets, or include modeling logic.
 
+## Current Status
+
+The project is implemented and deployed to GitHub Actions. Initial end-to-end verification has succeeded for:
+
+- scheduled/manual scrape execution
+- schedule upload to Cloudflare R2
+- daily compaction/pruning workflow execution
+
+Live staged feed objects and canonical compacted game archives will begin appearing once games are in the `Live` state during the configured season window.
+
 ## What It Does
 
 - Fetches the current MLB schedule for a target date.
@@ -59,5 +69,6 @@ After activation, `python` and `pip` should resolve to the interpreter and packa
 - `python -m mlb_api_scraper.cli scrape-cycle`
 - `python -m mlb_api_scraper.cli compact-day --date YYYY-MM-DD`
 - `python -m mlb_api_scraper.cli prune`
+- `python -m mlb_api_scraper.cli daily-maintenance --date YYYY-MM-DD`
 
 Repo-safe build details live in [docs/mlb_api_scraper_build_spec.md](/Users/xiaoy/PROJECTS/mlb_api/docs/mlb_api_scraper_build_spec.md). More detailed operating documentation is intentionally kept in a local-only path excluded by `.gitignore`.

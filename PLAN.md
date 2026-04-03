@@ -1,5 +1,9 @@
 # MLB API Scraper Mini-Project Build Doc
 
+## Status
+
+This plan has been executed. The scraper project now exists in the public repository, scheduled GitHub Actions are configured, the Cloudflare R2 bucket is provisioned, and initial verification has succeeded for schedule upload and daily maintenance. This file remains as the original planning artifact; the finalized repo-safe specification lives under `docs/`, and fuller operating notes live locally under `private_docs/`.
+
 ## Summary
 
 Create a separate public repo for a lightweight MLB Stats API scraper that runs every 5 minutes via GitHub Actions, writes compressed raw live-feed data to a private Cloudflare R2 bucket, and maintains a simple storage/retention policy. This main private repo remains the normalization/modeling/evaluation system and consumes the scraped raw data later through a small connector configuration.

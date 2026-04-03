@@ -8,9 +8,11 @@ on:
 jobs:
   scrape:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
       - name: Install package
@@ -29,4 +31,3 @@ jobs:
           MLB_SEASON_END_DATE: ${{ vars.MLB_SEASON_END_DATE }}
           MLB_ALLOWED_ABSTRACT_STATES: ${{ vars.MLB_ALLOWED_ABSTRACT_STATES }}
         run: python -m mlb_api_scraper.cli scrape-cycle
-
